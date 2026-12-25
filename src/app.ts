@@ -10,6 +10,7 @@ import { errorHandler } from "./middlewares/errorHandler.js";
 import { globalRateLimiter } from "./middlewares/rateLimiter.js";
 import { ApiResponse } from "./utils/ApiResponse.js";
 import { httpLogger } from "./utils/logger.js";
+import catalogRoutes from "./routes/catalog.routes.js";
 
 export function createApp(): Express {
   const app = express();
@@ -46,6 +47,8 @@ export function createApp(): Express {
   });
 
   app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+  app.use("/api/v1", catalogRoutes);
 
   app.use((req: Request, res: Response) => {
     ApiResponse.error(
